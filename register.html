@@ -64,6 +64,7 @@ input[type=date].in{text-align:start}
 .opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 @media(min-width:640px){.opts.cols{grid-template-columns:1fr 1fr}}
 
+.in[type=file]{padding:10px;font-size:15px;cursor:pointer}
 .err{margin:10px 0 0;font-size:15px;color:var(--err);font-weight:500}
 .err:empty{display:none}
 .q.bad .in,.q.bad .opt span{border-color:var(--err)}
@@ -137,6 +138,7 @@ footer p{margin:0;font-size:16px;line-height:2;color:#E3D3B5}
 <section class="sec" aria-labelledby="s5"><div class="sec-h"><p class="sec-n">القسم الخامس</p><h2 id="s5">تأكيد الانخراط</h2></div>
 <fieldset class="q" data-key="bylaws" data-type="radio" data-n="17" data-label="الالتزام بالقانون الداخلي" data-req="1" aria-describedby="e-bylaws"><legend class="ql"><span class="qrow"><span class="qn">17</span><span class="qt">هل توافق على الالتزام بالقانون الداخلي للنادي واحترام نظامه الأساسي والمشاركة الإيجابية في أنشطته؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="bylaws" value="أوافق"><span>أوافق</span></label><label class="opt"><input type="radio" name="bylaws" value="لا أوافق"><span>لا أوافق</span></label></div><p class="err" id="e-bylaws"></p></fieldset>
 <fieldset class="q" data-key="photos" data-type="radio" data-n="18" data-label="استخدام الصور" data-req="1" aria-describedby="e-photos"><legend class="ql"><span class="qrow"><span class="qn">18</span><span class="qt">هل تسمح للنادي باستخدام صورك التي يتم التقاطها خلال الأنشطة في التغطية الإعلامية والتوثيق، وفق موافقتك؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="photos" value="أوافق"><span>أوافق</span></label><label class="opt"><input type="radio" name="photos" value="لا أوافق"><span>لا أوافق</span></label></div><p class="err" id="e-photos"></p></fieldset>
+<div class="q" data-key="card" data-type="file" data-n="19" data-label="شهادة التسجيل / مدرسي" data-req="1"><label class="ql" for="f-card"><span class="qrow"><span class="qn">19</span><span class="qt">شهادة التسجيل / مدرسي <b class="rq" aria-hidden="true">*</b><span class="hint">صورة بصيغة PDF أو PNG، بحد أقصى 10 ميغابايت</span></span></span></label><input class="in" id="f-card" name="card" type="file" accept=".pdf,.png,application/pdf,image/png" required aria-describedby="e-card"><p class="err" id="e-card"></p></div>
 </section>
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="submit">
@@ -200,6 +202,7 @@ function validate(q){
   if(oc&&oc.checked&&other&&!other.value.trim())return 'اكتب الخيار الذي تقصده.';
   return '';
  }
+ if(t==='file'){var fl=q.querySelector('input[type=file]').files[0];if(!fl)return req?'أرفق صورة الشهادة (PDF أو PNG).':'';if(!/\.(pdf|png)$/i.test(fl.name))return 'الملف يجب أن يكون PDF أو PNG.';if(fl.size>10*1024*1024)return 'حجم الملف يتجاوز 10 ميغابايت.';return '';}
  var el=q.querySelector('.in'),v=el.value.trim();
  if(!v)return req?'هذا الحقل إلزامي.':'';
  if(t==='tel'&&!/^\+?\d{8,15}$/.test(normPhone(v)))return 'أدخل رقم هاتف صحيحاً (أرقام فقط).';
@@ -213,6 +216,7 @@ function collect(q){
  function pick(i){return i.value==='أخرى'&&other?'أخرى: '+other.value.trim():i.value;}
  if(t==='radio'){var c=q.querySelector('input:checked');return c?pick(c):'';}
  if(t==='checkbox'){return Array.prototype.map.call(q.querySelectorAll('input:checked'),pick);}
+ if(t==='file'){var f=q.querySelector('input[type=file]').files[0];return f?f.name:'';}
  var v=q.querySelector('.in').value.trim();
  return t==='tel'?normPhone(v):v;
 }
@@ -255,9 +259,17 @@ function buildMessage(data){
  return lines.join('\n');
 }
 function sendMail(data){
- return post('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'استمارة انخراط جديدة — '+data.name,from_name:'ART CLUB',name:data.name,email:data.email,message:buildMessage(data)})
- }).then(function(r){return r.json();}).then(function(j){if(j&&j.success)return true;throw new Error('mail');});
+ var fd=new FormData();
+ fd.append('access_key',WEB3FORMS_KEY);
+ fd.append('subject','استمارة انخراط جديدة — نادي الفنون للإبداع');
+ fd.append('from_name','ART CLUB');
+ fd.append('name',data.name);
+ fd.append('email',data.email);
+ fd.append('message',buildMessage(data));
+ var fi=document.getElementById('f-card'),fl=fi&&fi.files&&fi.files[0];
+ if(fl)fd.append('attachment',fl,fl.name);
+ return post('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+  .then(function(r){return r.json();}).then(function(j){if(j&&j.success)return true;throw new Error('mail');});
 }
 
 form.addEventListener('submit',function(e){

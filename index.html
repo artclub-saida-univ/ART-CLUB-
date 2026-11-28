@@ -76,8 +76,8 @@ footer a{color:inherit;text-underline-offset:4px}.qr canvas,.qr img{display:bloc
 <section id="disciplines"><div class="wrap"><p class="eyebrow">Disciplines</p><h2>Six ways to <i>make.</i></h2><div class="grid"><article class="card"><span class="num">01</span><h3>Painting &amp; drawing</h3><p>Studio sessions, sketching and mixed media.</p></article><article class="card"><span class="num">02</span><h3>Photography</h3><p>Shooting, editing and visual storytelling.</p></article><article class="card"><span class="num">03</span><h3>Graphic design</h3><p>Identity, layout and digital visual communication.</p></article><article class="card"><span class="num">04</span><h3>Typography &amp; exhibitions</h3><p>Lettering, curation and presenting work to an audience.</p></article><article class="card"><span class="num">05</span><h3>Cinema</h3><p>Short films, screenings and discussion.</p></article><article class="card"><span class="num">06</span><h3>Theatre</h3><p>Writing, staging and live performance.</p></article></div></div></section>
 <section id="events"><div class="wrap"><p class="eyebrow">Events &amp; exhibitions</p><h2>What’s <i>coming up.</i></h2><div class="grid"><article class="card"><span class="num">[DATE]</span><h3>[EVENT TITLE]</h3><p>[PLACE] · [SHORT DESCRIPTION]</p></article><article class="card"><span class="num">[DATE]</span><h3>[EVENT TITLE]</h3><p>[PLACE] · [SHORT DESCRIPTION]</p></article><article class="card"><span class="num">[DATE]</span><h3>[EVENT TITLE]</h3><p>[PLACE] · [SHORT DESCRIPTION]</p></article></div></div></section>
 <section id="join"><div class="wrap"><p class="eyebrow">Recruitment 2026 – 2027</p><h2>Join the <i>club.</i></h2>
-<div class="join"><div><ol class="steps"><li>Scan the QR code or open the membership form.</li><li>Fill in your details and choose your discipline.</li><li>Come to the welcome meeting: [DATE / PLACE].</li></ol><a class="btn" id="wa" href="#join">Register on WhatsApp</a></div>
-<div class="qr" id="qr">QR CODE<br>[ADD LATER]</div></div></div></section>
+<div class="join"><div><ol class="steps"><li>Scan the QR code or open the membership form.</li><li>Fill in your details and choose your discipline.</li><li>Come to the welcome meeting: [DATE / PLACE].</li></ol><a class="btn" href="register.html">Register now</a></div>
+<div class="qr" id="qr">SCAN TO<br>REGISTER</div></div></div></section>
 </main>
 <footer><div class="wrap"><div><div class="big">ART CLUB</div><p style="margin-top:12px;color:#E3D3B5">University of Saida – Dr. Moulay Tahar<br>Algeria</p></div>
 <div><h4>FIND US</h4><p><a data-link="instagram">Instagram</a><br><a data-link="tiktok">TikTok</a><br><a data-link="facebook">Facebook</a></p></div>
@@ -112,11 +112,10 @@ ScrollTrigger.batch(t,{start:'top 90%',once:true,onEnter:function(els){gsap.to(e
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* Paste the full links between the quotes. Leave empty to hide a link. */
-var LINKS={whatsapp:"https://chat.whatsapp.com/C8RJZVmaCoCCVHStL9ZQ8h",instagram:"https://www.instagram.com/artclub.saida",tiktok:"https://www.tiktok.com/@art.club691",facebook:"https://www.facebook.com/share/1E8rYPtDfs/?mibextid=wwXIfr"};
+var LINKS={instagram:"https://www.instagram.com/artclub.saida",tiktok:"https://www.tiktok.com/@art.club691",facebook:"https://www.facebook.com/share/1E8rYPtDfs/?mibextid=wwXIfr"};
 (function(){
 document.querySelectorAll('[data-link]').forEach(function(a){var u=LINKS[a.getAttribute('data-link')];if(u){a.href=u;a.target='_blank';a.rel='noopener';}});
-if(LINKS.whatsapp){var wa=document.getElementById('wa');wa.href=LINKS.whatsapp;wa.target='_blank';wa.rel='noopener';
-var q=document.getElementById('qr');if(q&&window.QRCode){q.innerHTML='';new QRCode(q,{text:LINKS.whatsapp,width:150,height:150,colorDark:'#141010',colorLight:'#F6F0E6',correctLevel:QRCode.CorrectLevel.M});}}
+var q=document.getElementById('qr');if(q&&window.QRCode){q.innerHTML='';new QRCode(q,{text:new URL('register.html',location.href).href,width:150,height:150,colorDark:'#141010',colorLight:'#F6F0E6',correctLevel:QRCode.CorrectLevel.M});}
 })();
 </script>
 </body>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="استمارة الانخراط في نادي الفنون للإبداع – جامعة سعيدة، الدكتور مولاي الطاهر. الموسم الجامعي 2026–2027.">
+<title>استمارة الانخراط — ART CLUB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F6F0E6;--panel:#EADFCB;--field:#FBF7EF;--ink:#141010;--mute:#5A4F47;--accent:#6B1020;--on-accent:#F6F0E6;--line:#C9B28F;--sel:rgba(107,16,32,.09);--err:#A3162B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141010;--panel:#1E1718;--field:#141010;--ink:#F6F0E6;--mute:#CBBFB2;--accent:#D8BE9A;--on-accent:#141010;--line:#5A4540;--sel:rgba(216,190,154,.14);--err:#FF8F8F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141010;--panel:#1E1718;--field:#141010;--ink:#F6F0E6;--mute:#CBBFB2;--accent:#D8BE9A;--on-accent:#141010;--line:#5A4540;--sel:rgba(216,190,154,.14);--err:#FF8F8F;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.8;font-size:17px}
+h1,h2{font-family:Amiri,"Times New Roman",serif;font-weight:700;margin:0;line-height:1.3}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.08em;text-decoration:none;direction:ltr}
+.back{font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px}
+
+.intro{padding:56px 24px 28px}
+.eyebrow{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 14px}
+.intro h1{font-size:clamp(46px,11vw,76px)}
+.intro h1 .acc{color:var(--accent)}
+.season{font-family:Amiri,serif;font-size:26px;color:var(--mute);margin:6px 0 30px}
+.welcome{font-family:Amiri,serif;font-weight:700;font-size:28px;line-height:1.5;margin:0 0 10px;text-wrap:balance}
+.intro p{margin:0 0 14px;color:var(--mute)}
+.intro .req-note{font-size:15px;color:var(--ink);border-inline-start:3px solid var(--accent);padding-inline-start:14px;margin:26px 0 0}
+
+.sec{background:var(--panel);border:1px solid var(--line);padding:28px 22px 6px;margin:0 0 24px}
+.sec-h{margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sec-n{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
+.sec-h h2{font-size:32px}
+
+.q{margin:0 0 30px;padding:0;border:0;min-width:0}
+.ql{display:block;width:100%;padding:0;margin:0 0 12px;font-weight:600;font-size:17px;line-height:1.7}
+.qrow{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;display:grid;place-items:center;min-width:28px;height:28px;margin-top:2px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600;line-height:1}
+.qt{flex:1}
+.rq{color:var(--accent);margin-inline-start:2px}
+.tag,.hint{font-weight:400;color:var(--mute);font-size:14px}
+.hint{display:block}
+
+.in{display:block;width:100%;min-height:50px;padding:12px 14px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;font-size:16px;line-height:1.6;-webkit-appearance:none;appearance:none}
+textarea.in{min-height:120px;resize:vertical}
+.in::placeholder{color:var(--mute);opacity:.7}
+.in:focus{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.other{margin-top:10px}
+input[type=date].in{text-align:start}
+
+.opts{display:grid;gap:10px;grid-template-columns:1fr}
+.opt{display:block;position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;inset:0}
+.opt span{display:flex;gap:12px;align-items:center;min-height:50px;padding:10px 14px;background:var(--field);border:1px solid var(--line);font-size:16px;line-height:1.5}
+.opt span::before{content:"";flex:none;width:20px;height:20px;border:1.5px solid var(--mute);border-radius:50%;background:transparent}
+.opt input[type=checkbox]+span::before{border-radius:3px}
+.opt input:checked+span{border-color:var(--accent);background:var(--sel);font-weight:500}
+.opt input:checked+span::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3.5px var(--field)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:640px){.opts.cols{grid-template-columns:1fr 1fr}}
+
+.err{margin:10px 0 0;font-size:15px;color:var(--err);font-weight:500}
+.err:empty{display:none}
+.q.bad .in,.q.bad .opt span{border-color:var(--err)}
+
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+
+.submit{margin:8px 0 64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;background:#6B1020;color:#F6F0E6;border:1px solid #6B1020;font:600 18px "IBM Plex Sans Arabic",Tahoma,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#85182d}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:disabled{opacity:.65;cursor:progress}
+.btn.send{width:100%}
+.status{margin:14px 0 0;font-size:16px;min-height:1.8em}
+.status.bad{color:var(--err);font-weight:500}
+
+.done{padding:88px 24px 120px;text-align:center}
+.done:focus{outline:none}
+.done svg{width:64px;height:64px;color:var(--accent);margin:0 auto 24px;display:block}
+.done h2{font-size:clamp(38px,8vw,56px);margin-bottom:20px}
+.done p{margin:0 auto 12px;max-width:34em;color:var(--mute);font-size:18px}
+.done .btn{margin-top:28px}
+
+footer{background:#6B1020;color:#F6F0E6;padding:48px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+footer .big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;letter-spacing:.06em;direction:ltr;text-align:right;margin-bottom:14px}
+footer p{margin:0;font-size:16px;line-height:2;color:#E3D3B5}
+
+@media(max-width:560px){.sec{padding:24px 16px 2px}.intro{padding:40px 24px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">ART CLUB</a><a class="back" href="index.html">العودة إلى الموقع</a></div></header>
+
+<main>
+<div id="formwrap">
+<section class="wrap intro">
+<p class="eyebrow">نادي الفنون للإبداع · جامعة سعيدة – الدكتور مولاي الطاهر</p>
+<h1>استمارة <span class="acc">الانخراط</span></h1>
+<p class="season">للموسم الجامعي 2026–2027</p>
+<p class="welcome">مرحباً بك في نادي الفنون للإبداع!</p>
+<p>يُعلن نادي الفنون للإبداع عن فتح باب الانخراط أمام طلبة جامعة سعيدة الراغبين في الانضمام إلى فضاء فني وثقافي وإبداعي، يهدف إلى اكتشاف المواهب الطلابية، وتنمية القدرات الفنية، وتشجيع المبادرات والمشاريع الإبداعية، وتنظيم الورشات والأنشطة الثقافية والفنية.</p>
+<p>إذا كنت شغوفاً بالفنون والإبداع، وترغب في تطوير مهاراتك والمساهمة في أنشطة النادي، ندعوك إلى ملء هذه الاستمارة.</p>
+<p class="req-note">الحقول المعلَّمة بالنجمة <b class="rq">*</b> إلزامية.</p>
+</section>
+
+<form id="f" class="wrap" novalidate autocomplete="on">
+<section class="sec" aria-labelledby="s1"><div class="sec-h"><p class="sec-n">القسم الأول</p><h2 id="s1">المعلومات الشخصية</h2></div>
+<div class="q" data-key="name" data-type="text" data-req="1"><label class="ql" for="f-name"><span class="qrow"><span class="qn">1</span><span class="qt">الاسم واللقب <b class="rq" aria-hidden="true">*</b></span></span></label><input class="in" id="f-name" name="name" type="text" required autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+<div class="q" data-key="birth" data-type="date"><label class="ql" for="f-birth"><span class="qrow"><span class="qn">2</span><span class="qt">تاريخ الميلاد <span class="tag">(اختياري)</span></span></span></label><input class="in" id="f-birth" name="birth" type="date" autocomplete="bday" aria-describedby="e-birth"><p class="err" id="e-birth"></p></div>
+<fieldset class="q" data-key="gender" data-type="radio" data-req="1" aria-describedby="e-gender"><legend class="ql"><span class="qrow"><span class="qn">3</span><span class="qt">الجنس <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="gender" value="ذكر"><span>ذكر</span></label><label class="opt"><input type="radio" name="gender" value="أنثى"><span>أنثى</span></label></div><p class="err" id="e-gender"></p></fieldset>
+<div class="q" data-key="phone" data-type="tel" data-req="1"><label class="ql" for="f-phone"><span class="qrow"><span class="qn">4</span><span class="qt">رقم الهاتف <b class="rq" aria-hidden="true">*</b></span></span></label><input class="in" id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" maxlength="24" placeholder="05XX XX XX XX" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+<div class="q" data-key="email" data-type="email" data-req="1"><label class="ql" for="f-email"><span class="qrow"><span class="qn">5</span><span class="qt">البريد الإلكتروني <b class="rq" aria-hidden="true">*</b></span></span></label><input class="in" id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" dir="ltr" maxlength="120" placeholder="name@example.com" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+</section>
+<section class="sec" aria-labelledby="s2"><div class="sec-h"><p class="sec-n">القسم الثاني</p><h2 id="s2">المعلومات الجامعية</h2></div>
+<div class="q" data-key="faculty" data-type="text" data-req="1"><label class="ql" for="f-faculty"><span class="qrow"><span class="qn">6</span><span class="qt">الكلية <b class="rq" aria-hidden="true">*</b></span></span></label><input class="in" id="f-faculty" name="faculty" type="text" required maxlength="100" aria-describedby="e-faculty"><p class="err" id="e-faculty"></p></div>
+<div class="q" data-key="department" data-type="text" data-req="1"><label class="ql" for="f-department"><span class="qrow"><span class="qn">7</span><span class="qt">القسم <b class="rq" aria-hidden="true">*</b></span></span></label><input class="in" id="f-department" name="department" type="text" required maxlength="100" aria-describedby="e-department"><p class="err" id="e-department"></p></div>
+<div class="q" data-key="major" data-type="text" data-req="1"><label class="ql" for="f-major"><span class="qrow"><span class="qn">8</span><span class="qt">التخصص <b class="rq" aria-hidden="true">*</b></span></span></label><input class="in" id="f-major" name="major" type="text" required maxlength="100" aria-describedby="e-major"><p class="err" id="e-major"></p></div>
+<fieldset class="q" data-key="level" data-type="radio" data-req="1" aria-describedby="e-level"><legend class="ql"><span class="qrow"><span class="qn">9</span><span class="qt">المستوى الدراسي <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="level" value="السنة الأولى ليسانس"><span>السنة الأولى ليسانس</span></label><label class="opt"><input type="radio" name="level" value="السنة الثانية ليسانس"><span>السنة الثانية ليسانس</span></label><label class="opt"><input type="radio" name="level" value="السنة الثالثة ليسانس"><span>السنة الثالثة ليسانس</span></label><label class="opt"><input type="radio" name="level" value="السنة الأولى ماستر"><span>السنة الأولى ماستر</span></label><label class="opt"><input type="radio" name="level" value="السنة الثانية ماستر"><span>السنة الثانية ماستر</span></label><label class="opt"><input type="radio" name="level" value="أخرى"><span>أخرى</span></label></div><input class="in other" type="text" name="level_other" maxlength="80" placeholder="حدّد ما تقصده" aria-label="حدّد ما تقصده" hidden><p class="err" id="e-level"></p></fieldset>
+<div class="q" data-key="student_id" data-type="text"><label class="ql" for="f-student_id"><span class="qrow"><span class="qn">10</span><span class="qt">رقم التسجيل الجامعي <span class="tag">(اختياري)</span></span></span></label><input class="in" id="f-student_id" name="student_id" type="text" maxlength="40" dir="ltr" aria-describedby="e-student_id"><p class="err" id="e-student_id"></p></div>
+</section>
+<section class="sec" aria-labelledby="s3"><div class="sec-h"><p class="sec-n">القسم الثالث</p><h2 id="s3">الاهتمامات والمجالات الفنية</h2></div>
+<fieldset class="q" data-key="fields" data-type="checkbox" data-req="1" aria-describedby="e-fields"><legend class="ql"><span class="qrow"><span class="qn">11</span><span class="qt">ما المجالات التي ترغب في الانضمام إليها؟ <b class="rq" aria-hidden="true">*</b><span class="hint">يمكن اختيار أكثر من مجال</span></span></span></legend><div class="opts cols"><label class="opt"><input type="checkbox" name="fields" value="السينما والفنون السمعية البصرية"><span>السينما والفنون السمعية البصرية</span></label><label class="opt"><input type="checkbox" name="fields" value="الإخراج السينمائي"><span>الإخراج السينمائي</span></label><label class="opt"><input type="checkbox" name="fields" value="كتابة السيناريو"><span>كتابة السيناريو</span></label><label class="opt"><input type="checkbox" name="fields" value="التصوير الفوتوغرافي"><span>التصوير الفوتوغرافي</span></label><label class="opt"><input type="checkbox" name="fields" value="المونتاج والتركيب"><span>المونتاج والتركيب</span></label><label class="opt"><input type="checkbox" name="fields" value="المسرح وفنون الأداء"><span>المسرح وفنون الأداء</span></label><label class="opt"><input type="checkbox" name="fields" value="الفنون التشكيلية والرسم"><span>الفنون التشكيلية والرسم</span></label><label class="opt"><input type="checkbox" name="fields" value="التصميم والغرافيك"><span>التصميم والغرافيك</span></label><label class="opt"><input type="checkbox" name="fields" value="الإعلام والاتصال"><span>الإعلام والاتصال</span></label><label class="opt"><input type="checkbox" name="fields" value="الكتابة والإبداع الأدبي"><span>الكتابة والإبداع الأدبي</span></label><label class="opt"><input type="checkbox" name="fields" value="التنشيط الثقافي وتنظيم الفعاليات"><span>التنشيط الثقافي وتنظيم الفعاليات</span></label><label class="opt"><input type="checkbox" name="fields" value="أخرى"><span>أخرى</span></label></div><input class="in other" type="text" name="fields_other" maxlength="80" placeholder="حدّد ما تقصده" aria-label="حدّد ما تقصده" hidden><p class="err" id="e-fields"></p></fieldset>
+<fieldset class="q" data-key="experience" data-type="radio" data-req="1" aria-describedby="e-experience"><legend class="ql"><span class="qrow"><span class="qn">12</span><span class="qt">هل تمتلك خبرة أو مهارات في أحد هذه المجالات؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="experience" value="نعم"><span>نعم</span></label><label class="opt"><input type="radio" name="experience" value="لا، لكن لدي رغبة في التعلم"><span>لا، لكن لدي رغبة في التعلم</span></label><label class="opt"><input type="radio" name="experience" value="لدي تجربة سابقة"><span>لدي تجربة سابقة</span></label></div><p class="err" id="e-experience"></p></fieldset>
+<div class="q" data-key="skills" data-type="textarea"><label class="ql" for="f-skills"><span class="qrow"><span class="qn">13</span><span class="qt">إذا كانت لديك مهارات أو تجارب سابقة، اذكرها بإيجاز <span class="tag">(اختياري)</span></span></span></label><textarea class="in" id="f-skills" name="skills" maxlength="1000" rows="4" aria-describedby="e-skills"></textarea><p class="err" id="e-skills"></p></div>
+</section>
+<section class="sec" aria-labelledby="s4"><div class="sec-h"><p class="sec-n">القسم الرابع</p><h2 id="s4">المشاركة والنشاط</h2></div>
+<fieldset class="q" data-key="activities" data-type="checkbox" data-req="1" aria-describedby="e-activities"><legend class="ql"><span class="qrow"><span class="qn">14</span><span class="qt">ما نوع الأنشطة التي ترغب في المشاركة فيها؟ <b class="rq" aria-hidden="true">*</b><span class="hint">يمكن اختيار أكثر من نوع</span></span></span></legend><div class="opts"><label class="opt"><input type="checkbox" name="activities" value="الورشات التكوينية"><span>الورشات التكوينية</span></label><label class="opt"><input type="checkbox" name="activities" value="الندوات والمحاضرات"><span>الندوات والمحاضرات</span></label><label class="opt"><input type="checkbox" name="activities" value="العروض السينمائية"><span>العروض السينمائية</span></label><label class="opt"><input type="checkbox" name="activities" value="العروض المسرحية"><span>العروض المسرحية</span></label><label class="opt"><input type="checkbox" name="activities" value="المعارض الفنية"><span>المعارض الفنية</span></label><label class="opt"><input type="checkbox" name="activities" value="المهرجانات والتظاهرات الثقافية"><span>المهرجانات والتظاهرات الثقافية</span></label><label class="opt"><input type="checkbox" name="activities" value="المشاريع والإنتاجات الفنية"><span>المشاريع والإنتاجات الفنية</span></label></div><p class="err" id="e-activities"></p></fieldset>
+<fieldset class="q" data-key="availability" data-type="radio" data-req="1" aria-describedby="e-availability"><legend class="ql"><span class="qrow"><span class="qn">15</span><span class="qt">ما مدى استعدادك للمشاركة في أنشطة النادي؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="availability" value="بصفة منتظمة"><span>بصفة منتظمة</span></label><label class="opt"><input type="radio" name="availability" value="حسب البرنامج والظروف"><span>حسب البرنامج والظروف</span></label><label class="opt"><input type="radio" name="availability" value="عند تنظيم الفعاليات الكبرى"><span>عند تنظيم الفعاليات الكبرى</span></label></div><p class="err" id="e-availability"></p></fieldset>
+<div class="q" data-key="motivation" data-type="textarea" data-req="1"><label class="ql" for="f-motivation"><span class="qrow"><span class="qn">16</span><span class="qt">لماذا ترغب في الانضمام إلى نادي الفنون للإبداع؟ <b class="rq" aria-hidden="true">*</b><span class="hint">إجابة كتابية قصيرة</span></span></span></label><textarea class="in" id="f-motivation" name="motivation" required maxlength="1000" rows="4" aria-describedby="e-motivation"></textarea><p class="err" id="e-motivation"></p></div>
+</section>
+<section class="sec" aria-labelledby="s5"><div class="sec-h"><p class="sec-n">القسم الخامس</p><h2 id="s5">تأكيد الانخراط</h2></div>
+<fieldset class="q" data-key="bylaws" data-type="radio" data-req="1" aria-describedby="e-bylaws"><legend class="ql"><span class="qrow"><span class="qn">17</span><span class="qt">هل توافق على الالتزام بالقانون الداخلي للنادي واحترام نظامه الأساسي والمشاركة الإيجابية في أنشطته؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="bylaws" value="أوافق"><span>أوافق</span></label><label class="opt"><input type="radio" name="bylaws" value="لا أوافق"><span>لا أوافق</span></label></div><p class="err" id="e-bylaws"></p></fieldset>
+<fieldset class="q" data-key="photos" data-type="radio" data-req="1" aria-describedby="e-photos"><legend class="ql"><span class="qrow"><span class="qn">18</span><span class="qt">هل تسمح للنادي باستخدام صورك التي يتم التقاطها خلال الأنشطة في التغطية الإعلامية والتوثيق، وفق موافقتك؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="photos" value="أوافق"><span>أوافق</span></label><label class="opt"><input type="radio" name="photos" value="لا أوافق"><span>لا أوافق</span></label></div><p class="err" id="e-photos"></p></fieldset>
+</section>
+<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="submit">
+<button class="btn send" id="send" type="submit">إرسال الاستمارة</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<noscript><p class="status bad">يلزم تفعيل JavaScript في المتصفح لإرسال الاستمارة.</p></noscript>
+</div>
+</form>
+</div>
+
+<section id="done" class="done wrap" hidden tabindex="-1">
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2>تم إرسال استمارتك</h2>
+<p>شكراً لاهتمامك بنادي الفنون للإبداع.</p>
+<p>نؤمن بأن لكل طالب موهبة تستحق الاكتشاف، ولكل فكرة فرصة للتحول إلى إبداع.</p>
+<a class="btn" href="index.html">العودة إلى الموقع</a>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="big">ART CLUB</div>
+<p>نادي الفنون للإبداع | Art Club</p>
+<p>جامعة سعيدة – الدكتور مولاي الطاهر</p>
+<p>الموسم الجامعي 2026–2027</p>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+
+/* Paste the Google Apps Script Web App URL between the quotes (see apps-script.gs). */
+var ENDPOINT="";
+
+var form=document.getElementById('f'),btn=document.getElementById('send'),statusEl=document.getElementById('status');
+var formWrap=document.getElementById('formwrap'),done=document.getElementById('done');
+var qs=Array.prototype.slice.call(form.querySelectorAll('.q'));
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SEND_LABEL=btn.textContent;
+var sid='S-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+
+(function(){var bd=document.getElementById('f-birth');if(!bd)return;var d=new Date(),p=function(n){return('0'+n).slice(-2)};bd.max=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());bd.min='1940-01-01';})();
+
+function normPhone(v){return v.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/[\s\-().]/g,'');}
+function setStatus(msg,bad){statusEl.textContent=msg||'';statusEl.className='status'+(bad?' bad':'');}
+function setErr(q,msg){var p=q.querySelector('.err');p.textContent=msg||'';q.classList.toggle('bad',!!msg);var c=q.querySelector('.in:not(.other)');if(c){if(msg)c.setAttribute('aria-invalid','true');else c.removeAttribute('aria-invalid');}}
+
+function validate(q){
+ var t=q.dataset.type,req=q.hasAttribute('data-req'),other=q.querySelector('.other');
+ if(t==='radio'){
+  var c=q.querySelector('input:checked');
+  if(!c)return req?'اختر إجابة واحدة.':'';
+  if(c.value==='أخرى'&&other&&!other.value.trim())return 'اكتب الخيار الذي تقصده.';
+  return '';
+ }
+ if(t==='checkbox'){
+  if(!q.querySelector('input:checked'))return req?'اختر خياراً واحداً على الأقل.':'';
+  var oc=q.querySelector('input[value="أخرى"]');
+  if(oc&&oc.checked&&other&&!other.value.trim())return 'اكتب الخيار الذي تقصده.';
+  return '';
+ }
+ var el=q.querySelector('.in'),v=el.value.trim();
+ if(!v)return req?'هذا الحقل إلزامي.':'';
+ if(t==='tel'&&!/^\+?\d{8,15}$/.test(normPhone(v)))return 'أدخل رقم هاتف صحيحاً (أرقام فقط).';
+ if(t==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'أدخل بريداً إلكترونياً صحيحاً.';
+ if(t==='date'&&((el.max&&v>el.max)||(el.min&&v<el.min)))return 'أدخل تاريخاً صالحاً.';
+ return '';
+}
+
+function collect(q){
+ var t=q.dataset.type,other=q.querySelector('.other');
+ function pick(i){return i.value==='أخرى'&&other?'أخرى: '+other.value.trim():i.value;}
+ if(t==='radio'){var c=q.querySelector('input:checked');return c?pick(c):'';}
+ if(t==='checkbox'){return Array.prototype.map.call(q.querySelectorAll('input:checked'),pick);}
+ var v=q.querySelector('.in').value.trim();
+ return t==='tel'?normPhone(v):v;
+}
+
+function focusQ(q){
+ var c=q.querySelector('.in:not(.other)')||q.querySelector('input:checked')||q.querySelector('input');
+ q.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+ if(c)setTimeout(function(){c.focus({preventScroll:true});},reduce?0:350);
+}
+
+form.addEventListener('change',function(e){
+ var q=e.target.closest&&e.target.closest('.q');if(!q)return;
+ var other=q.querySelector('.other'),oc=q.querySelector('input[value="أخرى"]');
+ if(other&&oc){other.hidden=!oc.checked;if(!oc.checked)other.value='';else if(e.target===oc)other.focus();}
+ setErr(q,'');
+});
+form.addEventListener('input',function(e){var q=e.target.closest&&e.target.closest('.q');if(q&&q.classList.contains('bad'))setErr(q,'');});
+
+function post(opts){
+ var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ac)ac.abort();},25000);
+ if(ac)opts.signal=ac.signal;
+ return fetch(ENDPOINT,opts).then(function(r){clearTimeout(t);return r;},function(e){clearTimeout(t);throw e;});
+}
+/* The first request reads the server's answer. If the browser blocks reading it (TypeError),
+   the same submission is sent once more without reading it; the server ignores duplicates by id. */
+function send(payload){
+ var body=JSON.stringify(payload);
+ return post({method:'POST',body:body}).then(function(r){return r.json();}).then(function(j){
+  if(j&&j.ok)return true;
+  throw new Error('server');
+ }).catch(function(e){
+  if(e instanceof TypeError)return post({method:'POST',mode:'no-cors',body:body}).then(function(){return true;});
+  throw e;
+ });
+}
+
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ if(btn.disabled)return;
+ var first=null,data={id:sid,website:form.elements.website.value};
+ qs.forEach(function(q){var m=validate(q);setErr(q,m);if(m){if(!first)first=q;}else data[q.dataset.key]=collect(q);});
+ if(first){setStatus('يرجى تصحيح الحقول المعلَّمة باللون الأحمر.',true);focusQ(first);return;}
+ if(!ENDPOINT){setStatus('الاستمارة غير مفعّلة بعد. يرجى المحاولة لاحقاً.',true);return;}
+ btn.disabled=true;btn.textContent='جارٍ الإرسال…';setStatus('');
+ send(data).then(function(){
+  formWrap.hidden=true;done.hidden=false;window.scrollTo(0,0);done.focus({preventScroll:true});
+ }).catch(function(){
+  btn.disabled=false;btn.textContent=SEND_LABEL;
+  setStatus('تعذّر إرسال الاستمارة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.',true);
+ });
+});
+})();
+</script>
+</body>
+</html>

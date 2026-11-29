@@ -291,7 +291,7 @@ form.addEventListener('submit',function(e){
  if(first){setStatus('يرجى تصحيح الحقول المعلَّمة باللون الأحمر.',true);focusQ(first);return;}
  if(!ENDPOINT&&!WEB3FORMS_KEY){setStatus('الاستمارة غير مفعّلة بعد. يرجى المحاولة لاحقاً.',true);return;}
  btn.disabled=true;btn.textContent='جارٍ الإرسال…';setStatus('');
- attachCard(data).then(function(){return WEB3FORMS_KEY?sendMail(data):send(data);}).then(function(){
+ attachCard(data).then(function(){data.message=buildMessage(data);return WEB3FORMS_KEY?sendMail(data):send(data);}).then(function(){
   formWrap.hidden=true;done.hidden=false;window.scrollTo(0,0);done.focus({preventScroll:true});
  }).catch(function(err){
   btn.disabled=false;btn.textContent=SEND_LABEL;

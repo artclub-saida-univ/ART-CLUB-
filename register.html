@@ -93,6 +93,9 @@ footer p{margin:0;font-size:16px;line-height:2;color:#E3D3B5}
 
 @media(max-width:560px){.sec{padding:24px 16px 2px}.intro{padding:40px 24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+a[class*="btn"], a[class*="button"], button {
+  border-radius: 12px;
+}
 </style>
 </head>
 <body>
@@ -269,7 +272,7 @@ function sendMail(data){
  var fi=document.getElementById('f-card'),fl=fi&&fi.files&&fi.files[0];
  if(fl)fd.append('attachment',fl,fl.name);
  return post('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd})
-  .then(function(r){return r.json();}).then(function(j){if(j&&j.success)return true;throw new Error('mail');});
+  .then(function(r){return r.json();}).then(function(j){if(j&&j.success)return true;throw new Error('mail: '+(j&&j.message?j.message:'no message'));});
 }
 
 form.addEventListener('submit',function(e){
@@ -282,9 +285,9 @@ form.addEventListener('submit',function(e){
  btn.disabled=true;btn.textContent='جارٍ الإرسال…';setStatus('');
  (WEB3FORMS_KEY?sendMail(data):send(data)).then(function(){
   formWrap.hidden=true;done.hidden=false;window.scrollTo(0,0);done.focus({preventScroll:true});
- }).catch(function(){
+ }).catch(function(err){
   btn.disabled=false;btn.textContent=SEND_LABEL;
-  setStatus('تعذّر إرسال الاستمارة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.',true);
+  setStatus('تعذّر إرسال الاستمارة. تحقق من اتصالك بالإنترنت ثم أعد المحاولة. (تفاصيل: '+(err&&err.message?err.message:'unknown')+')',true);
  });
 });
 })();

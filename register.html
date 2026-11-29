@@ -141,7 +141,7 @@ a[class*="btn"], a[class*="button"], button {
 <section class="sec" aria-labelledby="s5"><div class="sec-h"><p class="sec-n">القسم الخامس</p><h2 id="s5">تأكيد الانخراط</h2></div>
 <fieldset class="q" data-key="bylaws" data-type="radio" data-n="17" data-label="الالتزام بالقانون الداخلي" data-req="1" aria-describedby="e-bylaws"><legend class="ql"><span class="qrow"><span class="qn">17</span><span class="qt">هل توافق على الالتزام بالقانون الداخلي للنادي واحترام نظامه الأساسي والمشاركة الإيجابية في أنشطته؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="bylaws" value="أوافق"><span>أوافق</span></label><label class="opt"><input type="radio" name="bylaws" value="لا أوافق"><span>لا أوافق</span></label></div><p class="err" id="e-bylaws"></p></fieldset>
 <fieldset class="q" data-key="photos" data-type="radio" data-n="18" data-label="استخدام الصور" data-req="1" aria-describedby="e-photos"><legend class="ql"><span class="qrow"><span class="qn">18</span><span class="qt">هل تسمح للنادي باستخدام صورك التي يتم التقاطها خلال الأنشطة في التغطية الإعلامية والتوثيق، وفق موافقتك؟ <b class="rq" aria-hidden="true">*</b></span></span></legend><div class="opts"><label class="opt"><input type="radio" name="photos" value="أوافق"><span>أوافق</span></label><label class="opt"><input type="radio" name="photos" value="لا أوافق"><span>لا أوافق</span></label></div><p class="err" id="e-photos"></p></fieldset>
-<div class="q" data-key="card" data-type="file" data-n="19" data-label="شهادة التسجيل / مدرسي" data-req="1"><label class="ql" for="f-card"><span class="qrow"><span class="qn">19</span><span class="qt">شهادة التسجيل / مدرسي <b class="rq" aria-hidden="true">*</b><span class="hint">ارفع الشهادة على Google Drive (PDF أو PNG)، واجعل الرابط مفتوحاً لمن لديه الرابط، ثم الصق الرابط هنا</span></span></span></label><input class="in" id="f-card" name="card" type="url" inputmode="url" placeholder="https://drive.google.com/..." dir="ltr" required aria-describedby="e-card"><p class="err" id="e-card"></p></div>
+<div class="q" data-key="card" data-type="file" data-n="19" data-label="شهادة التسجيل / مدرسي" data-req="1"><label class="ql" for="f-card"><span class="qrow"><span class="qn">19</span><span class="qt">شهادة التسجيل / مدرسي <b class="rq" aria-hidden="true">*</b><span class="hint">صورة بصيغة PDF أو PNG، بحد أقصى 10 ميغابايت</span></span></span></label><input class="in" id="f-card" name="card" type="file" accept=".pdf,.png,application/pdf,image/png" required aria-describedby="e-card"><p class="err" id="e-card"></p></div>
 </section>
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="submit">
@@ -205,7 +205,7 @@ function validate(q){
   if(oc&&oc.checked&&other&&!other.value.trim())return 'اكتب الخيار الذي تقصده.';
   return '';
  }
- if(t==='file'){var u=(q.querySelector('input').value||'').trim();if(!u)return req?'ضع رابط الشهادة.':'';if(!/^https:\/\/\S+$/i.test(u))return 'الرابط يجب أن يبدأ بـ https://';return '';}
+ if(t==='file'){var fl=q.querySelector('input[type=file]').files[0];if(!fl)return req?'أرفق صورة الشهادة (PDF أو PNG).':'';if(!/\.(pdf|png)$/i.test(fl.name))return 'الملف يجب أن يكون PDF أو PNG.';if(fl.size>10*1024*1024)return 'حجم الملف يتجاوز 10 ميغابايت.';return '';}
  var el=q.querySelector('.in'),v=el.value.trim();
  if(!v)return req?'هذا الحقل إلزامي.':'';
  if(t==='tel'&&!/^\+?\d{8,15}$/.test(normPhone(v)))return 'أدخل رقم هاتف صحيحاً (أرقام فقط).';
@@ -219,7 +219,7 @@ function collect(q){
  function pick(i){return i.value==='أخرى'&&other?'أخرى: '+other.value.trim():i.value;}
  if(t==='radio'){var c=q.querySelector('input:checked');return c?pick(c):'';}
  if(t==='checkbox'){return Array.prototype.map.call(q.querySelectorAll('input:checked'),pick);}
- if(t==='file'){return (q.querySelector('input').value||'').trim();}
+ if(t==='file'){var f=q.querySelector('input[type=file]').files[0];return f?f.name:'';}
  var v=q.querySelector('.in').value.trim();
  return t==='tel'?normPhone(v):v;
 }
@@ -261,6 +261,16 @@ function buildMessage(data){
  qs.forEach(function(q){var v=data[q.dataset.key];if(Array.isArray(v))v=v.join('، ');lines.push(q.dataset.n+'. '+q.dataset.label+': '+(v||'—'));});
  return lines.join('\n');
 }
+function attachCard(data){
+ var fi=document.getElementById('f-card'),fl=fi&&fi.files&&fi.files[0];
+ if(!fl) return Promise.resolve(data);
+ return new Promise(function(res,rej){
+  var r=new FileReader();
+  r.onload=function(){var b=String(r.result).split(',')[1];data.cardFile={name:fl.name,type:fl.type||'application/octet-stream',data:b};res(data);};
+  r.onerror=function(){rej(new Error('read'));};
+  r.readAsDataURL(fl);
+ });
+}
 function sendMail(data){
  var fd=new FormData();
  fd.append('access_key',WEB3FORMS_KEY);
@@ -281,7 +291,7 @@ form.addEventListener('submit',function(e){
  if(first){setStatus('يرجى تصحيح الحقول المعلَّمة باللون الأحمر.',true);focusQ(first);return;}
  if(!ENDPOINT&&!WEB3FORMS_KEY){setStatus('الاستمارة غير مفعّلة بعد. يرجى المحاولة لاحقاً.',true);return;}
  btn.disabled=true;btn.textContent='جارٍ الإرسال…';setStatus('');
- (WEB3FORMS_KEY?sendMail(data):send(data)).then(function(){
+ attachCard(data).then(function(){return WEB3FORMS_KEY?sendMail(data):send(data);}).then(function(){
   formWrap.hidden=true;done.hidden=false;window.scrollTo(0,0);done.focus({preventScroll:true});
  }).catch(function(err){
   btn.disabled=false;btn.textContent=SEND_LABEL;
